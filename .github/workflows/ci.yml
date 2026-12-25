@@ -1,0 +1,73 @@
+# To save Actions minutes, pushing to main does not trigger CI. Start it by hand when needed:
+#   gh workflow run ci.yml                      # Linux x64 and ARM64
+#   gh workflow run ci.yml -f all=true          # plus macOS (about 10 times the Linux rate) and Windows
+name: CI
+
+on:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      all:
+        description: Also run on macOS and Windows
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  RUST: 1.99.1
+
+jobs:
+  linux-x64:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: |
+          rustup toolchain install "$RUST" --profile minimal --component rustfmt,clippy --target wasm32-unknown-unknown
+          rustup default "$RUST"
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: '1.27'
+          cache-dependency-path: bindings/go/go.sum
+      # The runner already has Node.js and Python.
+      - run: bash scripts/check.sh
+
+  # Proof for ARM: the NEON kernels really run here, they are not only compiled.
+  linux-arm64:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 15
+    steps: &cargo-test
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - shell: bash
+        run: |
+          rustup toolchain install "$RUST" --profile minimal
+          rustup default "$RUST"
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      # naia-wake-cli uses Unix APIs, so it is not built on Windows.
+      - run: cargo test --release --workspace --locked ${{ runner.os == 'Windows' && '--exclude naia-wake-cli' || '' }}
+      - run: npm test
+      # The committed Python libraries, run on their real processor. Windows is not supported.
+      - if: runner.os != 'Windows'
+        run: python3 -m unittest discover -s bindings/python/tests
+        env:
+          PYTHONPATH: bindings/python/src
+
+  desktop:
+    if: inputs.all
+    strategy:
+      matrix:
+        os: [macos-15, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps: *cargo-test

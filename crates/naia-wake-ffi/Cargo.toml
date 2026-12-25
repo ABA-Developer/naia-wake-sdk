@@ -1,0 +1,19 @@
+[package]
+name = "naia-wake-ffi"
+description = "C ABI for NAIA Wake, used by the Go and Node.js packages (as WASM), Python, and Flutter"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+repository.workspace = true
+license.workspace = true
+
+[lib]
+name = "naia_wake"
+crate-type = ["cdylib", "staticlib"]
+# The name is the same as the core crate, so no documentation is built here. It would overwrite that of the core.
+doc = false
+
+[dependencies]
+# The caller passes the model as bytes, so that every platform uses the same model file.
+naia-wake = { path = "../naia-wake", default-features = false }

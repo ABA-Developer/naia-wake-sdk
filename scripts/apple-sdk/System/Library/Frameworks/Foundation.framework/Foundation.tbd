@@ -1,0 +1,6 @@
+--- !tapi-tbd
+# Stands in for the Apple SDK in scripts/build-cli.sh. No symbol is used directly: classes are looked up at run time.
+tbd-version:     4
+targets:         [ arm64-macos, x86_64-macos ]
+install-name:    '/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation'
+...

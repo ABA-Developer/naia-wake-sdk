@@ -1,0 +1,46 @@
+# systemd service for naia-wake-cli. The README explains how to install it, choose a microphone, and update:
+# https://github.com/ABA-Developer/naia-wake-sdk/blob/main/crates/naia-wake-cli/README.md
+#
+# The program must be in /usr/local/bin, because ProtectHome hides the home folders. Options and tokens belong in
+# /etc/naia-wake-cli.env, not in this file.
+
+[Unit]
+Description=naia-wake-cli, wake phrase detector
+# The snd module must be loaded before the service starts, because DeviceAllow below is only read once. Without this, a
+# USB microphone that is plugged in later can be refused.
+Wants=network-online.target modprobe@snd.service
+After=network-online.target sound.target modprobe@snd.service
+StartLimitIntervalSec=0
+
+[Service]
+User=naia-wake-cli
+Group=audio
+Environment="NAIA_OPTS=--http 127.0.0.1:8765"
+EnvironmentFile=-/etc/naia-wake-cli.env
+ExecStart=/usr/local/bin/naia-wake-cli listen $NAIA_OPTS
+Restart=always
+RestartSec=3
+# Only the main program gets the signal. It then stops arecord and sends the remaining wake events (at most 5 seconds).
+KillMode=mixed
+TimeoutStopSec=10
+MemoryMax=256M
+
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+# The microphone is in /dev/snd, so do not use PrivateDevices.
+DevicePolicy=closed
+DeviceAllow=char-alsa rw
+
+[Install]
+WantedBy=multi-user.target

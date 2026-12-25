@@ -1,0 +1,11 @@
+--- !tapi-tbd
+# Stands in for the Apple SDK in scripts/build-cli.sh: only the symbols that naia-wake-cli uses.
+tbd-version:     4
+targets:         [ arm64-macos, x86_64-macos ]
+install-name:    '/usr/lib/libobjc.A.dylib'
+exports:
+  - targets:     [ arm64-macos, x86_64-macos ]
+    symbols:     [ _class_getName, _class_isMetaClass, _objc_alloc, _objc_getClass, _objc_msgSend, _objc_release,
+                     _objc_retain, _objc_retainAutoreleasedReturnValue, _object_getClass, _sel_getName,
+                     _sel_registerName ]
+...

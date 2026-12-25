@@ -1,0 +1,20 @@
+[package]
+name = "naia-wake"
+description = "Detects the wake phrase \"Hi/Halo NAIA\" in an audio stream, offline and without dependencies"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+repository.workspace = true
+license.workspace = true
+
+[features]
+default = ["bundled-model"]
+# Embeds the model (5.9 MB) in the program, which makes `Model::bundled()` available.
+bundled-model = []
+
+# Empty on purpose: the SDK core must not have dependencies.
+[dependencies]
+
+[dev-dependencies]
+hound = "3.5"

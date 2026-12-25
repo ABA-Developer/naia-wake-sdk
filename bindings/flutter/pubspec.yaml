@@ -1,0 +1,26 @@
+name: naia_wake
+description: Detects the wake phrase "Hi/Halo NAIA" in an audio stream, on the device and without internet.
+version: 1.2.0
+repository: https://github.com/ABA-Developer/naia-wake-sdk
+publish_to: none
+
+environment:
+  sdk: ^3.10.0
+  flutter: ">=3.38.1"
+
+dependencies:
+  # Version 1 is for Flutter 3.38 to 3.44, which pin an old `meta` package.
+  code_assets: ">=1.0.0 <3.0.0"
+  ffi: ^2.1.4
+  flutter:
+    sdk: flutter
+  hooks: ">=1.0.0 <3.0.0"
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  assets:
+    - assets/naia-wake.naia

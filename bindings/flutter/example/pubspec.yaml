@@ -1,0 +1,29 @@
+name: naia_wake_example
+description: Example of naia_wake with a microphone.
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.10.0
+  flutter: ">=3.38.1"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  naia_wake:
+    path: ../
+  record: ">=6.2.1 <8.0.0"
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
+  assets:
+    # Only for integration_test.
+    - assets/clips/wake/
+    - assets/clips/other/

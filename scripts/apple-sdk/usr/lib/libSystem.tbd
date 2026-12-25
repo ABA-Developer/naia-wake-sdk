@@ -1,0 +1,37 @@
+--- !tapi-tbd
+# Stands in for the Apple SDK in scripts/build-flutter.sh and build-cli.sh: only the system symbols our binaries use.
+# If ld64.lld reports an "undefined symbol" after a Rust update, add its name here.
+tbd-version:     4
+targets:         [ arm64-ios, arm64-ios-simulator, x86_64-ios-simulator, arm64-macos, x86_64-macos ]
+install-name:    '/usr/lib/libSystem.B.dylib'
+exports:
+  - targets:     [ arm64-ios, arm64-ios-simulator, x86_64-ios-simulator, arm64-macos, x86_64-macos ]
+    symbols:     [ __Unwind_Backtrace, __Unwind_DeleteException, __Unwind_GetDataRelBase, __Unwind_GetIP,
+                     __Unwind_GetIPInfo, __Unwind_GetLanguageSpecificData, __Unwind_GetRegionStart,
+                     __Unwind_GetTextRelBase, __Unwind_RaiseException, __Unwind_Resume, __Unwind_SetGR, __Unwind_SetIP,
+                     ___error, ___sincos_stret, __dyld_get_image_header, __dyld_get_image_name,
+                     __dyld_get_image_vmaddr_slide, __dyld_image_count, __tlv_atexit, __tlv_bootstrap, _abort, _calloc,
+                     _closedir, _cos, _dirfd, _dispatch_release, _dispatch_semaphore_create, _dispatch_semaphore_signal,
+                     _dispatch_semaphore_wait, _expf, _free, _getcwd, _getenv, _log, _logf, _malloc, _memcmp, _memcpy,
+                     _memmove, _mmap, _munmap, _open, _posix_memalign, _pow, _pthread_mutex_destroy, _pthread_mutex_init,
+                     _pthread_mutex_lock, _pthread_mutex_trylock, _pthread_mutex_unlock, _pthread_mutexattr_destroy,
+                     _pthread_mutexattr_init, _pthread_mutexattr_settype, _pthread_threadid_np, _realloc, _sin,
+                     _strerror_r, _strlen, _write, _writev, dyld_stub_binder ]
+  - targets:     [ arm64-ios, arm64-ios-simulator, arm64-macos ]
+    symbols:     [ _bzero, _close, _fstat, _opendir, _readdir ]
+  - targets:     [ x86_64-ios-simulator ]
+    symbols:     [ _close, _fstat, _memset, _opendir, _readdir ]
+  - targets:     [ x86_64-macos ]
+    symbols:     [ ___bzero, '_close$NOCANCEL', '_fstat$INODE64', '_opendir$INODE64', '_readdir$INODE64' ]
+  # Used by naia-wake-cli only. Kept apart so that linking the iOS library still fails if it uses a new symbol.
+  - targets:     [ arm64-macos, x86_64-macos ]
+    symbols:     [ _CCRandomGenerateBytes, __NSGetArgc, __NSGetArgv, _accept, _bind, _clock_gettime, _connect,
+                     _dispatch_time, _dup, _fcntl, _freeaddrinfo, _gai_strerror, _getaddrinfo, _getentropy,
+                     _getpeername, _getpid, _getsockname, _getsockopt, _ioctl, _listen, _mach_timebase_info,
+                     _mprotect, _nanosleep, _pause, _poll, _pthread_attr_destroy, _pthread_attr_init,
+                     _pthread_attr_setstacksize, _pthread_create, _pthread_detach, _pthread_get_stackaddr_np,
+                     _pthread_get_stacksize_np, _pthread_self, _pthread_setname_np, _read, _recv, _sched_yield, _send,
+                     _setsockopt, _shutdown, _sigaction, _sigaltstack, _signal, _socket, _socketpair, _sysconf ]
+  - targets:     [ arm64-macos ]
+    symbols:     [ _memset, _sysctlbyname ]
+...

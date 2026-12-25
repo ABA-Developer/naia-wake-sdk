@@ -1,0 +1,19 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "naia-wake"
+version = "1.2.0"
+description = "Detects the wake phrase \"Hi/Halo NAIA\" in an audio stream, offline"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "PolyForm-Noncommercial-1.0.0"
+license-files = ["LICENSE"]
+classifiers = ["Private :: Do Not Upload"]
+
+[project.urls]
+Repository = "https://github.com/ABA-Developer/naia-wake-sdk"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/naia_wake"]

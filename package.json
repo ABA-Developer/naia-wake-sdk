@@ -1,0 +1,24 @@
+{
+  "name": "naia-wake",
+  "version": "1.2.0",
+  "description": "Detects the wake phrase \"Hi/Halo NAIA\" in an audio stream, offline, for Node.js and Bun",
+  "private": true,
+  "type": "module",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "repository": "github:ABA-Developer/naia-wake-sdk",
+  "engines": { "node": ">=20" },
+  "exports": {
+    ".": { "types": "./bindings/node/index.d.ts", "default": "./bindings/node/index.js" }
+  },
+  "types": "./bindings/node/index.d.ts",
+  "files": [
+    "bindings/node/index.js",
+    "bindings/node/index.d.ts",
+    "bindings/node/README.md",
+    "bindings/go/naia_wake.wasm",
+    "models/naia-wake.naia",
+    "LICENSES",
+    "NOTICE"
+  ],
+  "scripts": { "test": "node --test bindings/node/test/*.test.js" }
+}

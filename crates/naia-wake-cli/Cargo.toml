@@ -1,0 +1,28 @@
+[package]
+name = "naia-wake-cli"
+description = "The ready-made program `naia-wake-cli` for Linux and macOS: microphone, stdin, and WAV files"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+repository.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "naia-wake-cli"
+path = "src/main.rs"
+
+[dependencies]
+naia-wake.workspace = true
+hound = "3.5"
+httparse = "1.10"
+lexopt = "0.3"
+signal-hook = { version = "0.4", default-features = false, features = ["iterator"] }
+subtle = "2.6"
+# `ring` instead of aws-lc-rs, the ureq default: aws-lc-rs needs cmake and is hard to cross-compile to ARM.
+ureq = { version = "3", default-features = false, features = ["rustls-no-provider", "rustls-webpki-roots"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+
+# On Linux the microphone is read through `arecord`, so the program stays static and runs on any distribution.
+[target.'cfg(target_os = "macos")'.dependencies]
+cpal = "0.18.2"

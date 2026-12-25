@@ -1,0 +1,21 @@
+[package]
+name = "naia-wake-demo"
+version = "1.2.0"
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+cpal = "0.16"
+libc = "0.2"
+naia-wake = { path = "../../../crates/naia-wake" }
+
+[dev-dependencies]
+hound = "3.5"
+
+# Without optimisation the detector is too slow for `cargo tauri dev` and the tests.
+[profile.dev.package.naia-wake]
+opt-level = 3

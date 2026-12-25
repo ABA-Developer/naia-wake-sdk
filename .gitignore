@@ -1,0 +1,10 @@
+target/
+**/target/
+/dist/
+**/gen/schemas/
+.DS_Store
+__pycache__/
+.venv/
+node_modules/
+/bindings/python/dist/
+logs/

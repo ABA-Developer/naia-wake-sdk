@@ -1,0 +1,11 @@
+--- !tapi-tbd
+# Stands in for the Apple SDK in scripts/build-cli.sh: only the symbols that naia-wake-cli uses.
+tbd-version:     4
+targets:         [ arm64-macos, x86_64-macos ]
+install-name:    '/System/Library/Frameworks/CoreAudio.framework/Versions/A/CoreAudio'
+exports:
+  - targets:     [ arm64-macos, x86_64-macos ]
+    symbols:     [ _AudioHardwareCreateAggregateDevice, _AudioHardwareDestroyAggregateDevice,
+                     _AudioObjectAddPropertyListener, _AudioObjectGetPropertyData, _AudioObjectGetPropertyDataSize,
+                     _AudioObjectRemovePropertyListener, _AudioObjectSetPropertyData ]
+...

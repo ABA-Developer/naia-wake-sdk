@@ -1,0 +1,11 @@
+# Created by `flutter create` to match your Flutter version. Only AndroidManifest.xml and Info.plist are in the repo,
+# because they contain the microphone permission.
+/android/
+/ios/
+.dart_tool/
+.idea/
+.metadata
+.flutter-plugins-dependencies
+*.iml
+build/
+pubspec.lock

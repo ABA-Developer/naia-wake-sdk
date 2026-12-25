@@ -1,0 +1,45 @@
+# Tests the Flutter package in the iOS simulator and builds its example for iPhone. The library itself is built by
+# scripts/build-flutter.sh without macOS, so running this before a release is enough. macOS costs about 10 times the
+# Linux rate.
+name: Flutter iOS
+
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  ios:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Start the simulator
+        run: |
+          udid=$(xcrun simctl list devices available -j | jq -r '
+            [.devices | to_entries[] | select(.key | contains("iOS")) | .value[] | select(.name | startswith("iPhone"))]
+            | .[0].udid')
+          echo "SIMULATOR=$udid" >> "$GITHUB_ENV"
+          xcrun simctl boot "$udid"
+
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          flutter-version: 3.41.6
+          cache: true
+
+      - name: Test the package on macOS
+        working-directory: bindings/flutter
+        run: flutter test
+
+      - name: Integration test in the iOS simulator
+        working-directory: bindings/flutter/example
+        run: |
+          flutter create --platforms ios .
+          flutter test integration_test -d "$SIMULATOR"
+
+      - name: Build the example for iPhone
+        working-directory: bindings/flutter/example
+        run: flutter build ios --release --no-codesign

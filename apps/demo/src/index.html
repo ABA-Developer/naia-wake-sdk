@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NAIA Wake</title>
+<link rel="stylesheet" href="style.css">
+<script src="main.js" defer></script>
+</head>
+<body>
+<div id="status" role="status">Microphone off</div>
+<meter id="level" min="0" max="0.3" value="0" aria-label="Microphone level"></meter>
+<button id="toggle">Start listening</button>
+<p class="sensitivity">
+  <label>Sensitivity
+    <select id="sensitivity">
+      <option value="normal" selected>Normal</option>
+      <option value="high">High</option>
+    </select>
+  </label>
+  <small>Normal is the default. High triggers more easily, with more false wakes.</small>
+</p>
+<p id="hint" role="alert" hidden>
+  No sound is coming in. If you have already spoken, open System Settings → Privacy &amp; Security → Microphone and
+  allow NAIA Wake (or Terminal, if you started it with the script). Then press Stop and Start listening again.
+</p>
+<small>Audio is processed on this device. It is never stored or sent anywhere.</small>
+
+<p>Detected: <b id="count">0</b></p>
+<ol id="history" reversed></ol>
+
+<div class="log">
+  <label><input type="checkbox" id="log-enabled"> Detection log</label>
+  <button id="save-log" disabled>Save log</button>
+  <small>(score of each utterance, kept in memory only)</small>
+  <small id="save-result" hidden></small>
+  <ol id="utterances" reversed></ol>
+</div>
+
+<small id="usage" title="The WebKit process of the window is not counted">CPU – · RAM – (without the window)</small>
+<small id="version"></small>
+</body>
+</html>

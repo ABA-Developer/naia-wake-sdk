@@ -1,0 +1,29 @@
+[workspace]
+resolver = "2"
+members = ["crates/naia-wake", "crates/naia-wake-ffi", "crates/naia-wake-cli"]
+# The demo app has hundreds of Tauri dependencies, so it is built separately.
+exclude = ["apps/demo/src-tauri"]
+
+[workspace.package]
+version = "1.2.0"
+edition = "2021"
+rust-version = "1.85"
+publish = false
+repository = "https://github.com/ABA-Developer/naia-wake-sdk"
+license = "PolyForm-Noncommercial-1.0.0"
+
+[workspace.dependencies]
+naia-wake = { path = "crates/naia-wake" }
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+strip = true
+
+# Without optimisation the engine is too slow to run the tests.
+[profile.dev]
+opt-level = 3
+
+[profile.test]
+opt-level = 3
