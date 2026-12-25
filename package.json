@@ -1,6 +1,6 @@
 {
   "name": "naia-wake",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Detects the wake phrase \"Hi/Halo NAIA\" in an audio stream, offline, for Node.js and Bun",
   "private": true,
   "type": "module",

@@ -14,7 +14,7 @@ The script picks the right file, verifies its checksum, and installs it to `~/.l
 microphone also needs `arecord`: `sudo apt install alsa-utils`, or the `alsa-utils` package of your distribution.
 
 To choose a version or a folder, set `NAIA_VERSION` or `NAIA_INSTALL_DIR` in front of `sh`, for example
-`| NAIA_VERSION=v1.2.0 sh`. The script also honours `GITHUB_TOKEN`.
+`| NAIA_VERSION=v1.3.0 sh`. The script also honours `GITHUB_TOKEN`.
 
 | System | Processor | File in Releases |
 |---|---|---|

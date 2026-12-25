@@ -12,7 +12,7 @@ dependencies:
     git:
       url: https://github.com/ABA-Developer/naia-wake-sdk.git
       path: bindings/flutter
-      ref: v1.2.0
+      ref: v1.3.0
   record: ^6.2.1 # or another microphone package that provides PCM16
 ```
 

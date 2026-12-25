@@ -1,6 +1,6 @@
 name: naia_wake
 description: Detects the wake phrase "Hi/Halo NAIA" in an audio stream, on the device and without internet.
-version: 1.2.0
+version: 1.3.0
 repository: https://github.com/ABA-Developer/naia-wake-sdk
 publish_to: none
 

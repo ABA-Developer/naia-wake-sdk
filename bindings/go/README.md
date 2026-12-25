@@ -7,7 +7,7 @@ too slow for realtime audio.
 ## Install
 
 ```sh
-go get github.com/ABA-Developer/naia-wake-sdk/bindings/go@v1.2.0
+go get github.com/ABA-Developer/naia-wake-sdk/bindings/go@v1.3.0
 ```
 
 `CGO_ENABLED=0` and `scratch` or distroless images work. To build without internet access, run `go mod vendor` and

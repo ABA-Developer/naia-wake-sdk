@@ -7,18 +7,18 @@ package runs on x64 and ARM.
 ## Install
 
 ```sh
-npm install git+https://github.com/ABA-Developer/naia-wake-sdk.git#node-v1.2.0
+npm install git+https://github.com/ABA-Developer/naia-wake-sdk.git#node-v1.3.0
 ```
 
 ```sh
-bun add git+https://github.com/ABA-Developer/naia-wake-sdk.git#node-v1.2.0
+bun add git+https://github.com/ABA-Developer/naia-wake-sdk.git#node-v1.3.0
 ```
 
 The `node-v...` tag contains only this package, about 6 MB. To install without internet access, pack it once and keep
 the file in your project. With npm, use `npm install` instead of `bun add`:
 
 ```sh
-npm pack git+https://github.com/ABA-Developer/naia-wake-sdk.git#node-v1.2.0
+npm pack git+https://github.com/ABA-Developer/naia-wake-sdk.git#node-v1.3.0
 bun add ./naia-wake-*.tgz
 ```
 

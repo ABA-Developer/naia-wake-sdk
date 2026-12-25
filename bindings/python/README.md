@@ -13,11 +13,11 @@ Alpine (musl) and Windows are not supported yet. On Windows use WSL, and in Dock
 ## Install
 
 ```sh
-uv add "naia-wake @ git+https://github.com/ABA-Developer/naia-wake-sdk.git@v1.2.0#subdirectory=bindings/python"
+uv add "naia-wake @ git+https://github.com/ABA-Developer/naia-wake-sdk.git@v1.3.0#subdirectory=bindings/python"
 ```
 
 ```sh
-pip install "naia-wake @ git+https://github.com/ABA-Developer/naia-wake-sdk.git@v1.2.0#subdirectory=bindings/python"
+pip install "naia-wake @ git+https://github.com/ABA-Developer/naia-wake-sdk.git@v1.3.0#subdirectory=bindings/python"
 ```
 
 To install without internet access, build a wheel once, keep it in your project, and install that file. One wheel works
@@ -25,7 +25,7 @@ on every platform above.
 
 ```sh
 pip wheel --no-deps \
-  "naia-wake @ git+https://github.com/ABA-Developer/naia-wake-sdk.git@v1.2.0#subdirectory=bindings/python"
+  "naia-wake @ git+https://github.com/ABA-Developer/naia-wake-sdk.git@v1.3.0#subdirectory=bindings/python"
 pip install ./naia_wake-*.whl
 ```
 

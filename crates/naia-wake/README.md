@@ -7,7 +7,7 @@ Needs Rust 1.85 or later.
 
 ```toml
 [dependencies]
-naia-wake = { git = "https://github.com/ABA-Developer/naia-wake-sdk.git", tag = "v1.2.0" }
+naia-wake = { git = "https://github.com/ABA-Developer/naia-wake-sdk.git", tag = "v1.3.0" }
 
 # Without optimisation, the engine is slower than real time in a plain `cargo run`.
 [profile.dev.package.naia-wake]

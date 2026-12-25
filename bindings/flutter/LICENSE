@@ -1,32 +1,135 @@
+# NAIA Wake SDK licence
+
+Required Notice: Copyright Nusapala Berkah Autonomous (https://github.com/ABA-Developer/naia-wake-sdk)
+
+The code and the model in this repository are source-available under the PolyForm Noncommercial License 1.0.0, printed
+in full below. In short:
+
+- You may use, change, and share the SDK for noncommercial purposes. Pass on these terms and the notice line above.
+- Commercial use needs written permission from Nusapala Berkah Autonomous, which holds the copyright and all commercial
+  rights. That permission does not settle the terms of the data behind the model; see `NOTICE`.
+  To ask for permission, open an issue at https://github.com/ABA-Developer/naia-wake-sdk/issues.
+- "NAIA" is a name of Nusapala Berkah Autonomous.
+- Parts made by others keep their own licences. They are listed in the `NOTICE` file.
+
+This summary is only a guide. The licence text below is what counts.
+
+---
+
+# PolyForm Noncommercial License 1.0.0
+
+<https://polyformproject.org/licenses/noncommercial/1.0.0>
+
+## Acceptance
+
+In order to get any license under these terms, you must agree to them as both strict obligations and conditions to all your licenses.
+
+## Copyright License
+
+The licensor grants you a copyright license for the software to do everything you might do with the software that would otherwise infringe the licensor's copyright in it for any permitted purpose.  However, you may only distribute the software according to [Distribution License](#distribution-license) and make changes or new works based on the software according to [Changes and New Works License](#changes-and-new-works-license).
+
+## Distribution License
+
+The licensor grants you an additional copyright license to distribute copies of the software.  Your license to distribute covers distributing the software with changes and new works permitted by [Changes and New Works License](#changes-and-new-works-license).
+
+## Notices
+
+You must ensure that anyone who gets a copy of any part of the software from you also gets a copy of these terms or the URL for them above, as well as copies of any plain-text lines beginning with `Required Notice:` that the licensor provided with the software.  For example:
+
+> Required Notice: Copyright Yoyodyne, Inc. (http://example.com)
+
+## Changes and New Works License
+
+The licensor grants you an additional copyright license to make changes and new works based on the software for any permitted purpose.
+
+## Patent License
+
+The licensor grants you a patent license for the software that covers patent claims the licensor can license, or becomes able to license, that you would infringe by using the software.
+
+## Noncommercial Purposes
+
+Any noncommercial purpose is a permitted purpose.
+
+## Personal Uses
+
+Personal use for research, experiment, and testing for the benefit of public knowledge, personal study, private entertainment, hobby projects, amateur pursuits, or religious observance, without any anticipated commercial application, is use for a permitted purpose.
+
+## Noncommercial Organizations
+
+Use by any charitable organization, educational institution, public research organization, public safety or health organization, environmental protection organization, or government institution is use for a permitted purpose regardless of the source of funding or obligations resulting from the funding.
+
+## Fair Use
+
+You may have "fair use" rights for the software under the law. These terms do not limit them.
+
+## No Other Rights
+
+These terms do not allow you to sublicense or transfer any of your licenses to anyone else, or prevent the licensor from granting licenses to anyone else.  These terms do not imply any other licenses.
+
+## Patent Defense
+
+If you make any written claim that the software infringes or contributes to infringement of any patent, your patent license for the software granted under these terms ends immediately. If your company makes such a claim, your patent license ends immediately for work on behalf of your company.
+
+## Violations
+
+The first time you are notified in writing that you have violated any of these terms, or done anything with the software not covered by your licenses, your licenses can nonetheless continue if you come into full compliance with these terms, and take practical steps to correct past violations, within 32 days of receiving notice.  Otherwise, all your licenses end immediately.
+
+## No Liability
+
+***As far as the law allows, the software comes as is, without any warranty or condition, and the licensor will not be liable to you for any damages arising out of these terms or the use or nature of the software, under any kind of legal claim.***
+
+## Definitions
+
+The **licensor** is the individual or entity offering these terms, and the **software** is the software the licensor makes available under these terms.
+
+**You** refers to the individual or entity agreeing to these terms.
+
+**Your company** is any legal entity, sole proprietorship, or other kind of organization that you work for, plus all organizations that have control over, are under the control of, or are under common control with that organization.  **Control** means ownership of substantially all the assets of an entity, or the power to direct its management and policies by vote, contract, or otherwise.  Control can be direct or indirect.
+
+**Your licenses** are all the licenses granted to you for the software under these terms.
+
+**Use** means anything you do with the software requiring one of your licenses.
 NAIA Wake SDK
+Copyright Nusapala Berkah Autonomous
 
-Kode dan head di repo ini milik internal dan belum dirilis untuk publik.
-Bagian di bawah berasal dari pihak lain. Sertakan berkas ini dan teks Apache
-License 2.0 di setiap produk yang memuat SDK atau modelnya. Keduanya sudah
-digabung di berkas LICENSE paket Go, Flutter, dan Python.
+The SDK code and the model are licensed under the PolyForm Noncommercial
+License 1.0.0, see LICENSE.md. The parts below come from others and keep their
+own licences. Ship LICENSE.md, this file, and the Apache License 2.0 text with
+every product that contains the SDK or its model. The LICENSE file in the Go,
+Flutter, and Python packages already combines all three.
 
-1. Model listener
-   Berkas  : models/listener.onnx
-   Asal    : encoder-epoch-13-avg-2-chunk-16-left-64.onnx dari
+1. Listener model
+   File    : models/naia-wake.naia, and its copies in bindings/
+   Source  : encoder-epoch-13-avg-2-chunk-16-left-64.onnx from
              sherpa-onnx-kws-zipformer-zh-en-3M-2025-12-20,
-             proyek k2-fsa (https://github.com/k2-fsa/sherpa-onnx)
-   Lisensi : Apache License 2.0, menurut pengelolanya di
+             by the k2-fsa project (https://github.com/k2-fsa/sherpa-onnx)
+   Licence : Apache License 2.0, according to its maintainers in
              https://github.com/k2-fsa/sherpa-onnx/issues/3802
-   Berkas ONNX ini hanya berganti nama; isinya tidak diubah.
+   CHANGED : repackaged into our own file format, with the matrix weights
+             rounded from f32 to f16, and combined with our own head.
 
-   Bobot yang sama juga ada di models/naia-wake.naia dan salinannya di bindings/.
-   DIUBAH: dikemas ulang oleh scripts/pack.py ke format kami, dengan bobot
-   matriks dibulatkan dari f32 ke f16, lalu digabung dengan head buatan kami.
+2. Kaldi algorithms
+   Files   : crates/naia-wake/src/resample.rs, crates/naia-wake/src/fbank.rs
+   Source  : Kaldi (https://github.com/kaldi-asr/kaldi), Apache License 2.0
+   CHANGED : rewritten in Rust, following the LinearResample and fbank
+             algorithms.
 
-2. Algoritma Kaldi
-   Berkas  : crates/naia-wake/src/resample.rs, crates/naia-wake/src/fbank.rs
-   Asal    : Kaldi (https://github.com/kaldi-asr/kaldi), Apache License 2.0
-   DIUBAH: ditulis ulang dalam Rust mengikuti algoritma LinearResample dan fbank.
+3. Rust standard library
+   Files   : the prebuilt libraries and the WASM file in bindings/
+   Source  : https://github.com/rust-lang/rust, Apache License 2.0 or MIT
 
-3. naia-wake-cli (program untuk Linux dan macOS)
-   Memuat pustaka Rust pihak lain, pustaka standar Rust, dan di Linux musl
-   libc. Teks lisensinya ada di naia-wake-cli-licenses.txt yang dirilis bersama
-   programnya.
+4. naia-wake-cli (the program for Linux and macOS)
+   Contains third-party Rust libraries, the Rust standard library, and on Linux
+   musl libc. Their licence texts are in naia-wake-cli-licenses.txt, which is
+   released together with the program.
+
+5. Data behind the model
+   The head was trained on synthetic voices, with recorded speech in the
+   background. No training recordings are included in the SDK.
+   Speech  : FLEURS (https://huggingface.co/datasets/google/fleurs), CC BY 4.0
+   Voices  : part of the synthetic voices come from non-commercial data.
+             Written permission from Nusapala Berkah Autonomous for commercial
+             use does not settle the terms of that data.
 
                                  Apache License
                            Version 2.0, January 2004

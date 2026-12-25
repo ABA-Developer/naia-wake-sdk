@@ -25,27 +25,27 @@ You do not need a GitHub account. Code examples, options, and error handling are
 ### Go
 
 ```sh
-go get github.com/ABA-Developer/naia-wake-sdk/bindings/go@v1.2.0
+go get github.com/ABA-Developer/naia-wake-sdk/bindings/go@v1.3.0
 ```
 
 ### Node.js and Bun
 
 ```sh
-npm install git+https://github.com/ABA-Developer/naia-wake-sdk.git#node-v1.2.0
+npm install git+https://github.com/ABA-Developer/naia-wake-sdk.git#node-v1.3.0
 ```
 
 ```sh
-bun add git+https://github.com/ABA-Developer/naia-wake-sdk.git#node-v1.2.0
+bun add git+https://github.com/ABA-Developer/naia-wake-sdk.git#node-v1.3.0
 ```
 
 ### Python
 
 ```sh
-uv add "naia-wake @ git+https://github.com/ABA-Developer/naia-wake-sdk.git@v1.2.0#subdirectory=bindings/python"
+uv add "naia-wake @ git+https://github.com/ABA-Developer/naia-wake-sdk.git@v1.3.0#subdirectory=bindings/python"
 ```
 
 ```sh
-pip install "naia-wake @ git+https://github.com/ABA-Developer/naia-wake-sdk.git@v1.2.0#subdirectory=bindings/python"
+pip install "naia-wake @ git+https://github.com/ABA-Developer/naia-wake-sdk.git@v1.3.0#subdirectory=bindings/python"
 ```
 
 ### Flutter
@@ -58,7 +58,7 @@ dependencies:
     git:
       url: https://github.com/ABA-Developer/naia-wake-sdk.git
       path: bindings/flutter
-      ref: v1.2.0
+      ref: v1.3.0
 ```
 
 Your app also needs microphone permission on Android and iOS. The
@@ -70,7 +70,7 @@ Add this to `Cargo.toml`:
 
 ```toml
 [dependencies]
-naia-wake = { git = "https://github.com/ABA-Developer/naia-wake-sdk.git", tag = "v1.2.0" }
+naia-wake = { git = "https://github.com/ABA-Developer/naia-wake-sdk.git", tag = "v1.3.0" }
 
 # Keeps a plain `cargo run` fast enough for live audio.
 [profile.dev.package.naia-wake]

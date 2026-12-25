@@ -5,7 +5,7 @@ members = ["crates/naia-wake", "crates/naia-wake-ffi", "crates/naia-wake-cli"]
 exclude = ["apps/demo/src-tauri"]
 
 [workspace.package]
-version = "1.2.0"
+version = "1.3.0"
 edition = "2021"
 rust-version = "1.85"
 publish = false
