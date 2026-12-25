@@ -1,0 +1,41 @@
+NAIA Wake SDK
+Copyright Nusapala Berkah Autonomous
+
+The SDK code and the model are licensed under the PolyForm Noncommercial
+License 1.0.0, see LICENSE.md. The parts below come from others and keep their
+own licences. Ship LICENSE.md, this file, and the Apache License 2.0 text with
+every product that contains the SDK or its model. The LICENSE file in the Go,
+Flutter, and Python packages already combines all three.
+
+1. Listener model
+   File    : models/naia-wake.naia, and its copies in bindings/
+   Source  : encoder-epoch-13-avg-2-chunk-16-left-64.onnx from
+             sherpa-onnx-kws-zipformer-zh-en-3M-2025-12-20,
+             by the k2-fsa project (https://github.com/k2-fsa/sherpa-onnx)
+   Licence : Apache License 2.0, according to its maintainers in
+             https://github.com/k2-fsa/sherpa-onnx/issues/3802
+   CHANGED : repackaged into our own file format, with the matrix weights
+             rounded from f32 to f16, and combined with our own head.
+
+2. Kaldi algorithms
+   Files   : crates/naia-wake/src/resample.rs, crates/naia-wake/src/fbank.rs
+   Source  : Kaldi (https://github.com/kaldi-asr/kaldi), Apache License 2.0
+   CHANGED : rewritten in Rust, following the LinearResample and fbank
+             algorithms.
+
+3. Rust standard library
+   Files   : the prebuilt libraries and the WASM file in bindings/
+   Source  : https://github.com/rust-lang/rust, Apache License 2.0 or MIT
+
+4. naia-wake-cli (the program for Linux and macOS)
+   Contains third-party Rust libraries, the Rust standard library, and on Linux
+   musl libc. Their licence texts are in naia-wake-cli-licenses.txt, which is
+   released together with the program.
+
+5. Data behind the model
+   The head was trained on synthetic voices, with recorded speech in the
+   background. No training recordings are included in the SDK.
+   Speech  : FLEURS (https://huggingface.co/datasets/google/fleurs), CC BY 4.0
+   Voices  : part of the synthetic voices come from non-commercial data.
+             Written permission from Nusapala Berkah Autonomous for commercial
+             use does not settle the terms of that data.
